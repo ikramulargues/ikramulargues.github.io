@@ -57,7 +57,7 @@
     </details>
     {{- end }}
 
-    <div class="prose">
+    <div class="prose{{ with .Params.align }} prose--{{ . }}{{ end }}">
       {{ .Content }}
     </div>
 

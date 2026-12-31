@@ -1365,6 +1365,12 @@
     text-wrap: pretty;
   }
 
+  .prose--justify p {
+    text-align: justify;
+    hyphens: auto;
+    text-wrap: auto;
+  }
+
   .prose strong {
     color: var(--ink-pure);
   }
