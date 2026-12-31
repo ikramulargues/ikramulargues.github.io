@@ -9,7 +9,7 @@ thumbnailAlt: "Minimalist dark editorial illustration of a fountain pen nib cast
 draft: false
 ---
 
-Starting a blog in late 2026 feels slightly stubborn. Most writing now passes through recommendation engines, short-form threads, or bloated frameworks that ship megabytes of JavaScript just to display three paragraphs of text.
+Starting a blog in late 2022 feels slightly stubborn. Most writing now passes through recommendation engines, short-form threads, or bloated frameworks that ship megabytes of JavaScript just to display three paragraphs of text.
 
 This site takes the opposite bet: **simplicity compounds**. Plain Markdown compiled by [Hugo](https://gohugo.io/) into static HTML leaves almost nothing to break, nothing to track, and nothing standing between a sentence and the person reading it.
 
