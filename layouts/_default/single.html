@@ -1,0 +1,88 @@
+{{ define "main" }}
+  {{- $isPost := eq .Section "posts" -}}
+  <article class="article"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>
+    <header class="page-header">
+      {{- if and $isPost site.Params.showBreadCrumbs }}
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
+          <li><a href="/posts/">Posts</a></li>
+          <li aria-current="page">{{ .Title }}</li>
+        </ol>
+      </nav>
+      {{- end }}
+
+      <h1 class="page-title">{{ .Title }}</h1>
+
+      {{- if $isPost }}
+      <div class="meta-row">
+        <time class="meta-item" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        {{- if site.Params.showReadingTime }}
+        <span class="meta-item">{{ .ReadingTime }} min read</span>
+        {{- end }}
+        {{- if site.Params.showWordCount }}
+        <span class="meta-item">{{ .WordCount }} words</span>
+        {{- end }}
+        {{- if eq .Params.lang "bn" }}
+        <span class="lang-pill" lang="bn">বাংলা</span>
+        {{- else if .Params.bilingual }}
+        <span class="lang-pill">English + বাংলা</span>
+        {{- end }}
+      </div>
+      {{- end }}
+    </header>
+
+    {{- $showToc := and $isPost (default site.Params.showToc .Params.showToc) (gt (len .TableOfContents) 80) -}}
+    {{- if $showToc }}
+    <details class="toc">
+      <summary class="toc-summary">Table of contents</summary>
+      <nav class="toc-body" aria-label="Table of contents">
+        {{ .TableOfContents }}
+      </nav>
+    </details>
+    {{- end }}
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{- if $isPost }}
+      {{- with .Params.tags }}
+      <footer class="article-tags">
+        <span class="article-tags-label">Tags</span>
+        <ul class="tag-list" aria-label="Post tags">
+          {{- range . }}
+          <li>
+            <a class="tag-pill" href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
+          </li>
+          {{- end }}
+        </ul>
+      </footer>
+      {{- end }}
+
+      {{- if site.Params.showPostNavLinks }}
+        {{- $prev := .PrevInSection -}}
+        {{- $next := .NextInSection -}}
+        {{- if or $prev $next }}
+        <nav class="post-nav" aria-label="Adjacent posts">
+          {{- with $prev }}
+          <a class="post-nav-card" href="{{ .RelPermalink }}" rel="prev">
+            <span class="post-nav-label">Older post</span>
+            <span class="post-nav-title"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</span>
+          </a>
+          {{- else }}
+          <div></div>
+          {{- end }}
+
+          {{- with $next }}
+          <a class="post-nav-card post-nav-next" href="{{ .RelPermalink }}" rel="next">
+            <span class="post-nav-label">Newer post</span>
+            <span class="post-nav-title"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</span>
+          </a>
+          {{- end }}
+        </nav>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  </article>
+{{ end }}

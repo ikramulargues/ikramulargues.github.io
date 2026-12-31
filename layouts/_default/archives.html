@@ -1,0 +1,45 @@
+{{ define "main" }}
+  <header class="page-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
+        <li aria-current="page">{{ .Title }}</li>
+      </ol>
+    </nav>
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- $posts := where site.RegularPages "Section" "posts" -}}
+    <p class="section-description">{{ len $posts }} {{ if eq (len $posts) 1 }}post{{ else }}posts{{ end }} published so far.</p>
+  </header>
+
+  {{- range $posts.GroupByPublishDate "2006" }}
+  <section class="archive-year" aria-labelledby="year-{{ .Key }}">
+    <h2 id="year-{{ .Key }}" class="archive-year-heading">
+      <span>{{ .Key }}</span>
+      <span class="archive-count">{{ len .Pages }}</span>
+    </h2>
+
+    {{- range .Pages.GroupByDate "January" }}
+    <div class="archive-month">
+      <h3 class="archive-month-heading">{{ .Key }}</h3>
+      <ul class="archive-list">
+        {{- range .Pages }}
+        <li class="archive-item"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>
+          <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
+          <span class="archive-link-wrap">
+            <a class="archive-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{- if eq .Params.lang "bn" }}
+            <span class="lang-pill" lang="bn">বাংলা</span>
+            {{- else if .Params.bilingual }}
+            <span class="lang-pill">English + বাংলা</span>
+            {{- end }}
+          </span>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </section>
+  {{- else }}
+  <p class="empty-state">No archived posts yet.</p>
+  {{- end }}
+{{ end }}

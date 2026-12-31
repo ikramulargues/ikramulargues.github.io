@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <header class="page-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
+        <li aria-current="page">{{ .Title }}</li>
+      </ol>
+    </nav>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="section-description">Browse posts by topic across English and বাংলা.</p>
+  </header>
+
+  {{- if .Data.Terms }}
+  <ul class="tag-cloud" aria-label="All tags">
+    {{- range .Data.Terms.Alphabetical }}
+    <li>
+      <a class="tag-pill" href="{{ .Page.RelPermalink }}">
+        <span>#{{ .Page.Title }}</span>
+        <span class="tag-count">{{ .Count }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="empty-state">No tags added yet.</p>
+  {{- end }}
+{{ end }}

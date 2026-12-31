@@ -1,0 +1,34 @@
+<article class="post-card"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>
+  <h2 class="post-card-title">
+    <a class="post-card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </h2>
+
+  {{- $summary := .RawSummary | default .Description | default (.Summary | plainify) -}}
+  {{- with $summary }}
+  <p class="post-card-summary">{{ . | plainify | truncate 180 }}</p>
+  {{- end }}
+
+  <div class="post-card-footer">
+    <div class="meta-row">
+      <time class="meta-item" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      {{- if site.Params.showReadingTime }}
+      <span class="meta-item">{{ .ReadingTime }} min read</span>
+      {{- end }}
+      {{- if eq .Params.lang "bn" }}
+      <span class="lang-pill" lang="bn">বাংলা</span>
+      {{- else if .Params.bilingual }}
+      <span class="lang-pill">English + বাংলা</span>
+      {{- end }}
+    </div>
+
+    {{- with .Params.tags }}
+    <ul class="tag-list" aria-label="Tags">
+      {{- range . }}
+      <li>
+        <a class="tag-pill" href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</article>

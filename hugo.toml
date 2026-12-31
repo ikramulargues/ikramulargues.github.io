@@ -1,0 +1,72 @@
+baseURL = "https://ikramulargues.github.io/"
+locale = "en-us"
+title = "Ikramul's two cents"
+enableRobotsTXT = true
+enableEmoji = true
+timeZone = "Asia/Dhaka"
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML", "RSS"]
+
+[taxonomies]
+  tag = "tags"
+
+[params]
+  author = "Ikramul Hasan Sohan"
+  description = "Essays, technical notes, and Bangla reflections on software, ideas, and arguments worth having."
+  homeHeading = "Ikramul's two cents"
+  homeSubtitle = "Notes, arguments, and bilingual essays on technology, craft, and culture — written in English and বাংলা."
+  githubURL = "https://github.com/IkramulHasanSohan"
+  showReadingTime = true
+  showWordCount = true
+  showToc = true
+  showBreadCrumbs = true
+  showPostNavLinks = true
+
+[menus]
+  [[menus.main]]
+    name = "Posts"
+    pageRef = "/posts"
+    weight = 10
+
+  [[menus.main]]
+    name = "Archives"
+    pageRef = "/archives"
+    weight = 20
+
+  [[menus.main]]
+    name = "Tags"
+    pageRef = "/tags"
+    weight = 30
+
+  [[menus.main]]
+    name = "Search"
+    pageRef = "/search"
+    weight = 40
+
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 50
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+  [markup.highlight]
+    noClasses = false
+    tabWidth = 2
+    guessSyntax = true
+    lineNos = false
+
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false

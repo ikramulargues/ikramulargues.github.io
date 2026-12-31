@@ -1,0 +1,52 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050608">
+{{ hugo.Generator }}
+
+{{- $pageTitle := .Title -}}
+{{- if .IsHome -}}
+  {{- $pageTitle = site.Title -}}
+{{- else if $pageTitle -}}
+  {{- $pageTitle = printf "%s | %s" $pageTitle site.Title -}}
+{{- else -}}
+  {{- $pageTitle = site.Title -}}
+{{- end -}}
+<title>{{ $pageTitle }}</title>
+
+{{- $description := .Description | default .Summary | default site.Params.description | plainify | strings.TrimSpace -}}
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ .Params.author | default site.Params.author }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ .Permalink }}">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="preload" href="/fonts/merriweather-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/shorif-sandwip.woff2" as="font" type="font/woff2" crossorigin>
+
+{{- $styles := resources.Get "css/main.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ .Title | default site.Title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
+{{- if and .IsPage (eq .Section "posts") -}}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ .Title | default site.Title }}">
+<meta name="twitter:description" content="{{ $description }}">
+
+{{ with .OutputFormats.Get "rss" -}}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{ end -}}
+
+{{ partial "schema.html" . }}

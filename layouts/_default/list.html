@@ -1,0 +1,49 @@
+{{ define "main" }}
+  <header class="page-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
+        {{- if eq .Kind "term" }}
+        <li><a href="/tags/">Tags</a></li>
+        <li aria-current="page">#{{ .Title }}</li>
+        {{- else }}
+        <li aria-current="page">{{ .Title }}</li>
+        {{- end }}
+      </ol>
+    </nav>
+    <h1 class="page-title">{{ if eq .Kind "term" }}#{{ end }}{{ .Title }}</h1>
+    {{- with .Content }}
+    <div class="section-description">{{ . }}</div>
+    {{- else }}
+      {{- $count := len .Pages -}}
+      <p class="section-description">{{ $count }} {{ if eq $count 1 }}post{{ else }}posts{{ end }}</p>
+    {{- end }}
+  </header>
+
+  {{- $paginator := .Paginate .Pages -}}
+  {{- if $paginator.Pages }}
+  <div class="post-list">
+    {{- range $paginator.Pages }}
+      {{ partial "post-card.html" . }}
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="empty-state">No posts found here yet.</p>
+  {{- end }}
+
+  {{- if gt $paginator.TotalPages 1 }}
+  <nav class="pagination" aria-label="Pagination">
+    {{- if $paginator.HasPrev }}
+    <a class="pager-link" href="{{ $paginator.Prev.URL }}">Previous page</a>
+    {{- else }}
+    <span></span>
+    {{- end }}
+    <span class="pager-status">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+    {{- if $paginator.HasNext }}
+    <a class="pager-link" href="{{ $paginator.Next.URL }}">Next page</a>
+    {{- else }}
+    <span></span>
+    {{- end }}
+  </nav>
+  {{- end }}
+{{ end }}

@@ -1,0 +1,16 @@
+{{- $items := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- $summary := .RawSummary | default .Description | default (.Summary | plainify) -}}
+  {{- $body := .Plain | strings.TrimSpace | truncate 4000 -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "permalink" .RelPermalink
+    "date" (.Date.Format "Jan 2, 2006")
+    "summary" ($summary | plainify | strings.TrimSpace)
+    "tags" (.Params.tags | default (slice))
+    "lang" (.Params.lang | default "en")
+    "readingTime" .ReadingTime
+    "content" $body
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <section class="error-page" aria-labelledby="error-heading">
+    <p class="error-code" aria-hidden="true">404</p>
+    <h1 id="error-heading" class="page-title">Page not found</h1>
+    <p class="section-description">That URL doesn’t exist on {{ site.Title }}. It may have moved, or the address may contain a typo.</p>
+    <div class="error-actions">
+      <a class="icon-link" href="{{ site.Home.RelPermalink }}">Go home</a>
+      <a class="icon-link" href="/archives/">Browse archives</a>
+      <a class="icon-link" href="/search/">Search posts</a>
+    </div>
+  </section>
+{{ end }}

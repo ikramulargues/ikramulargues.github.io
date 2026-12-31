@@ -1,0 +1,52 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="{{ site.Home.RelPermalink }}">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="brand-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#22d3ee"/>
+            <stop offset="100%" stop-color="#c084fc"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="30" height="30" rx="7" fill="#0d0f14" stroke="#232834" stroke-width="1.5"/>
+        <text x="16" y="20.5" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-weight="700" font-size="13.5" letter-spacing="-0.5">2¢</text>
+        <rect x="6" y="24.5" width="20" height="2" rx="1" fill="url(#brand-accent)"/>
+      </svg>
+      <span>{{ site.Title }}</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Toggle navigation menu"
+      data-nav-toggle
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-site-nav>
+      <ul class="nav-list">
+        {{- $current := . -}}
+        {{- range site.Menus.main -}}
+          {{- $isActive := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (eq $current.RelPermalink .URL) -}}
+          {{- if and (not $isActive) (eq .Identifier "") (eq $current.Section "posts") (eq .URL "/posts/") -}}
+            {{- $isActive = true -}}
+          {{- end -}}
+          <li>
+            <a
+              class="nav-link"
+              href="{{ .URL }}"
+              {{ if $isActive }}aria-current="page"{{ end }}
+            >{{ .Name }}</a>
+          </li>
+        {{- end -}}
+      </ul>
+    </nav>
+  </div>
+</header>
