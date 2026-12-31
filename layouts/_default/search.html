@@ -10,7 +10,13 @@
     <p class="section-description">Find essays by title, tag, or body text in English or বাংলা.</p>
   </header>
 
-  <form class="search-form" role="search" data-search-form>
+  <form
+    class="search-form"
+    role="search"
+    data-search-form
+    data-index-url="{{ "index.json" | relURL }}"
+    data-tags-base="{{ "tags/" | relURL }}"
+  >
     <div class="search-input-wrap">
       <label class="visually-hidden" for="site-search-input">Search posts</label>
       <input

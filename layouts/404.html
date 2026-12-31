@@ -5,8 +5,8 @@
     <p class="section-description">That URL doesn’t exist on {{ site.Title }}. It may have moved, or the address may contain a typo.</p>
     <div class="error-actions">
       <a class="icon-link" href="{{ site.Home.RelPermalink }}">Go home</a>
-      <a class="icon-link" href="/archives/">Browse archives</a>
-      <a class="icon-link" href="/search/">Search posts</a>
+      <a class="icon-link" href="{{ "archives/" | relURL }}">Browse archives</a>
+      <a class="icon-link" href="{{ "search/" | relURL }}">Search posts</a>
     </div>
   </section>
 {{ end }}

@@ -14,7 +14,7 @@ showToc: false
 
 ## Say hello
 
-You can find open-source projects and code experiments on [GitHub](https://github.com/IkramulHasanSohan), or subscribe to new posts via the [RSS feed](/index.xml).
+You can find open-source projects and code experiments on [GitHub](https://github.com/IkramulHasanSohan), or subscribe to new posts via the [RSS feed](../index.xml).
 
 ---
 

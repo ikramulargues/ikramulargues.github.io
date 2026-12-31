@@ -2,8 +2,8 @@
   <div class="container footer-inner">
     <p>&copy; {{ now.Year }} {{ site.Params.author }}</p>
     <div class="footer-meta">
-      <a href="/index.xml">RSS</a>
-      <a href="/archives/">Archives</a>
+      <a href="{{ "index.xml" | relURL }}">RSS</a>
+      <a href="{{ "archives/" | relURL }}">Archives</a>
       <a href="{{ site.Params.githubURL }}" rel="me noopener">GitHub</a>
       <span>Built with Hugo</span>
     </div>

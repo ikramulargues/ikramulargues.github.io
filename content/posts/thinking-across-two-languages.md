@@ -19,7 +19,7 @@ Instead of wrapping every Bengali phrase in extra HTML markup, the stylesheet le
 ```css
 @font-face {
   font-family: "Shorif Sandwip";
-  src: url("/fonts/shorif-sandwip.woff2") format("woff2");
+  src: url("../fonts/shorif-sandwip.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
   size-adjust: 122%;

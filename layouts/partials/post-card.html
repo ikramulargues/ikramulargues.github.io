@@ -25,7 +25,7 @@
     <ul class="tag-list" aria-label="Tags">
       {{- range . }}
       <li>
-        <a class="tag-pill" href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
+        <a class="tag-pill" href="{{ "tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
       </li>
       {{- end }}
     </ul>

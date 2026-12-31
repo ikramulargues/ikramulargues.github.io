@@ -20,10 +20,10 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{{ .Permalink }}">
 
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 
-<link rel="preload" href="/fonts/merriweather-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/shorif-sandwip.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/merriweather-bold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/shorif-sandwip.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
 {{- $styles := resources.Get "css/main.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">

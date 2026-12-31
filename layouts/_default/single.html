@@ -6,7 +6,7 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
           <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
-          <li><a href="/posts/">Posts</a></li>
+          <li><a href="{{ "posts/" | relURL }}">Posts</a></li>
           <li aria-current="page">{{ .Title }}</li>
         </ol>
       </nav>
@@ -53,7 +53,7 @@
         <ul class="tag-list" aria-label="Post tags">
           {{- range . }}
           <li>
-            <a class="tag-pill" href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
+            <a class="tag-pill" href="{{ "tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
           </li>
           {{- end }}
         </ul>

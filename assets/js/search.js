@@ -5,6 +5,8 @@ const statusEl = document.querySelector("[data-search-status]");
 const resultsEl = document.querySelector("[data-search-results]");
 
 if (form && input && statusEl && resultsEl) {
+  const indexUrl = form.dataset.indexUrl || "../index.json";
+  const tagsBase = form.dataset.tagsBase || "../tags/";
   let indexData = null;
   let loadError = false;
 
@@ -175,7 +177,7 @@ if (form && input && statusEl && resultsEl) {
           const li = document.createElement("li");
           const tagLink = document.createElement("a");
           tagLink.className = "tag-pill";
-          tagLink.href = `/tags/${encodeURIComponent(tag.toLocaleLowerCase().replace(/\s+/g, "-"))}/`;
+          tagLink.href = `${tagsBase}${encodeURIComponent(tag.toLocaleLowerCase().replace(/\s+/g, "-"))}/`;
           tagLink.textContent = `#${tag}`;
           li.appendChild(tagLink);
           tagList.appendChild(li);
@@ -192,7 +194,7 @@ if (form && input && statusEl && resultsEl) {
 
   const loadIndex = async () => {
     try {
-      const response = await fetch("/index.json", { headers: { Accept: "application/json" } });
+      const response = await fetch(indexUrl, { headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       indexData = await response.json();
     } catch {

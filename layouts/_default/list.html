@@ -4,7 +4,7 @@
       <ol>
         <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
         {{- if eq .Kind "term" }}
-        <li><a href="/tags/">Tags</a></li>
+        <li><a href="{{ "tags/" | relURL }}">Tags</a></li>
         <li aria-current="page">#{{ .Title }}</li>
         {{- else }}
         <li aria-current="page">{{ .Title }}</li>

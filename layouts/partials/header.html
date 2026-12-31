@@ -35,7 +35,7 @@
         {{- $current := . -}}
         {{- range site.Menus.main -}}
           {{- $isActive := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (eq $current.RelPermalink .URL) -}}
-          {{- if and (not $isActive) (eq .Identifier "") (eq $current.Section "posts") (eq .URL "/posts/") -}}
+          {{- if and (not $isActive) (eq .Identifier "") (eq $current.Section "posts") (eq .URL ("posts/" | relURL)) -}}
             {{- $isActive = true -}}
           {{- end -}}
           <li>
