@@ -5,8 +5,8 @@ const statusEl = document.querySelector("[data-search-status]");
 const resultsEl = document.querySelector("[data-search-results]");
 
 if (form && input && statusEl && resultsEl) {
-  const indexUrl = form.dataset.indexUrl || "../index.json";
-  const tagsBase = form.dataset.tagsBase || "../tags/";
+  const indexUrl = form.dataset.indexUrl || "/index.json";
+  const tagsBase = form.dataset.tagsBase || "/tags/";
   let indexData = null;
   let loadError = false;
 

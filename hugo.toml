@@ -1,4 +1,4 @@
-baseURL = "https://ikramulhasansohan.github.io/ikramulargues.github.io/"
+baseURL = "https://ikramulargues.github.io/"
 locale = "en-us"
 title = "Ikramul's two cents"
 enableRobotsTXT = true
@@ -22,7 +22,7 @@ timeZone = "Asia/Dhaka"
   description = "Essays, technical notes, and Bangla reflections on software, ideas, and arguments worth having."
   homeHeading = "Ikramul's two cents"
   homeSubtitle = "Notes, arguments, and bilingual essays on technology, craft, and culture — written in English and বাংলা."
-  githubURL = "https://github.com/IkramulHasanSohan"
+  githubURL = "https://github.com/ikramulargues"
   showReadingTime = true
   showWordCount = true
   showToc = true
