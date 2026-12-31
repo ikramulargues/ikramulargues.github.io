@@ -9,6 +9,33 @@ email: "ikramulhasan0000@gmail.com"
 phone: "+880 1821-984281"
 summary: "Md. Ikramul Hasan (মোঃ ইকরামুল হাসান) — Policy Researcher, Historian and Author."
 showToc: false
+publications:
+  - title: "Global Population Collapse: Blessing in Disguise for Bangladesh"
+    meta: "Hasan, Md. Ikramul · Council for Policy Review · Apr 22, 2026 · Peer-reviewed Open Access (Zenodo / OpenAIRE)"
+    doi: "https://doi.org/10.5281/zenodo.19699291"
+education:
+  - degree: "MA in International Affairs (Department of History)"
+    cgpa: "CGPA: 3.88 / 4.00"
+    meta: "University of Chittagong, Chattogram · Exam 2024 (Oct–Dec 2025) · 24 Credits"
+  - degree: "B.A. (Honours) in History"
+    cgpa: "CGPA: 3.62 / 4.00"
+    meta: "University of Chittagong, Chattogram · Exam 2023 (Nov–Dec 2024) · 120 Credits"
+skills:
+  - label: "Web & Docs Tech"
+    items: "SPSS, Hugo Web Development, Git, Markdown"
+  - label: "Productivity"
+    items: "Microsoft Office, Google Workspace"
+  - label: "Writing & Research"
+    items: "Structured Documentation, Copywriting, SEO Writing, Policy Research, Research Methodology"
+languages:
+  - name: "Bangla"
+    level: "Native"
+  - name: "English"
+    level: "C2 (Proficient)"
+  - name: "German"
+    level: "B2 (Upper Intermediate)"
+  - name: "Arabic"
+    level: "Reading Only"
 ---
 
 ## Professional Summary
@@ -30,30 +57,3 @@ Dec 2021 – Dec 2025 — Website: [codethousand.net](https://codethousand.net) 
 
 - Authored, edited, and maintained structured web copy and SEO documentation across a four-year tenure.
 - Translated complex topics into clear, accessible deliverables upholding consistent formatting and editorial standards.
-
-## Publication
-
-Hasan, Md. Ikramul (April 22, 2026). *Global Population Collapse: Blessing in Disguise for Bangladesh*. Council for Policy Review. Peer-reviewed Open Access (Zenodo / OpenAIRE). DOI: [https://doi.org/10.5281/zenodo.19699291](https://doi.org/10.5281/zenodo.19699291)
-
-## Education
-
-### MA in International Affairs (Department of History)
-
-University of Chittagong, Chattogram — Exam 2024 (Oct–Dec 2025) — 24 Credits — CGPA: 3.88 / 4.00
-
-### B.A. (Honours) in History
-
-University of Chittagong, Chattogram — Exam 2023 (Nov–Dec 2024) — 120 Credits — CGPA: 3.62 / 4.00
-
-## Skills
-
-- **Writing & Research:** Policy Research, Research Methodology, Copywriting, SEO Writing, Structured Documentation
-- **Web & Technical Tools:** SPSS, Hugo Web Development, Git, Markdown
-- **Productivity Suites:** Microsoft Office, Google Workspace
-
-## Languages
-
-- **Bangla:** Native
-- **English:** C2 (Proficient)
-- **German:** B2 (Upper Intermediate)
-- **Arabic:** Reading Only

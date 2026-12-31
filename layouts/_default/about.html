@@ -43,5 +43,77 @@
     <div class="prose about-prose">
       {{ .Content }}
     </div>
+
+    <div class="about-structured">
+      {{- with .Params.publications }}
+      <section class="about-section" aria-labelledby="about-publication">
+        <h2 id="about-publication" class="about-section-heading">Publication</h2>
+        {{- range . }}
+        <div class="pub-card">
+          <p class="pub-title">{{ .title }}</p>
+          {{- with .meta }}
+          <p class="pub-meta">{{ . }}</p>
+          {{- end }}
+          {{- with .doi }}
+          <p class="pub-doi"><span class="pub-doi-label">DOI:</span> <a href="{{ . }}" rel="noopener">{{ . }}</a></p>
+          {{- end }}
+        </div>
+        {{- end }}
+      </section>
+      {{- end }}
+
+      {{- with .Params.education }}
+      <section class="about-section" aria-labelledby="about-education">
+        <h2 id="about-education" class="about-section-heading">Education</h2>
+        <ul class="edu-list">
+          {{- range . }}
+          <li class="edu-item">
+            <div class="edu-top">
+              <h3 class="edu-degree">{{ .degree }}</h3>
+              {{- with .cgpa }}
+              <span class="edu-cgpa">{{ . }}</span>
+              {{- end }}
+            </div>
+            {{- with .meta }}
+            <p class="edu-meta">{{ . }}</p>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+
+      {{- if or .Params.skills .Params.languages }}
+      <div class="about-two-col">
+        {{- with .Params.skills }}
+        <section class="about-section" aria-labelledby="about-skills">
+          <h2 id="about-skills" class="about-section-heading">Skills &amp; Tools</h2>
+          <ul class="skill-groups">
+            {{- range . }}
+            <li>
+              <strong class="skill-label">{{ .label }}:</strong>
+              <span class="skill-items">{{ .items }}</span>
+            </li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+
+        {{- with .Params.languages }}
+        <section class="about-section" aria-labelledby="about-languages">
+          <h2 id="about-languages" class="about-section-heading">Languages</h2>
+          <dl class="lang-table">
+            {{- range . }}
+            <div class="lang-row">
+              <dt class="lang-name">{{ .name }}</dt>
+              <dd class="lang-level">{{ .level }}</dd>
+            </div>
+            {{- end }}
+          </dl>
+        </section>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
   </article>
 {{ end }}
