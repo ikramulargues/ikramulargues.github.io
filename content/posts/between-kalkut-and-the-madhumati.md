@@ -1,7 +1,7 @@
 ---
 title: "Between Kalkut and the Madhumati"
 date: 2022-10-11T12:00:00+06:00
-summary: "A poem on parting, kalkut nectar, winter waterfowls, and renewal along the evening redness of the Madhumati."
+summary: "A poem on yearning and parting, "
 lang: "en"
 align: "justify"
 tags: ["poetry", "literature", "mythology", "bengal", "reflections"]
