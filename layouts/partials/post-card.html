@@ -1,27 +1,46 @@
-<article class="post-card"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>
+{{- $page := . -}}
+{{- $isLcp := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $isLcp = .lcp | default false -}}
+{{- end -}}
+{{- $thumb := partial "resolve-thumbnail.html" $page -}}
+<article class="post-card"{{ with $page.Params.lang }} lang="{{ . }}"{{ end }}>
+  {{- if $thumb.src }}
+  <div class="post-thumb">
+    <img
+      src="{{ $thumb.src }}"
+      alt="{{ $thumb.alt }}"
+      {{- with $thumb.width }} width="{{ . }}"{{ end }}
+      {{- with $thumb.height }} height="{{ . }}"{{ end }}
+      {{- if $isLcp }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}
+    >
+  </div>
+  {{- end }}
+
   <h2 class="post-card-title">
-    <a class="post-card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <a class="post-card-link" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
   </h2>
 
-  {{- $summary := .RawSummary | default .Description | default (.Summary | plainify) -}}
+  {{- $summary := $page.RawSummary | default $page.Description | default ($page.Summary | plainify) -}}
   {{- with $summary }}
   <p class="post-card-summary">{{ . | plainify | truncate 180 }}</p>
   {{- end }}
 
   <div class="post-card-footer">
     <div class="meta-row">
-      <time class="meta-item" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      <time class="meta-item" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "Jan 2, 2006" }}</time>
       {{- if site.Params.showReadingTime }}
-      <span class="meta-item">{{ .ReadingTime }} min read</span>
+      <span class="meta-item">{{ $page.ReadingTime }} min read</span>
       {{- end }}
-      {{- if eq .Params.lang "bn" }}
+      {{- if eq $page.Params.lang "bn" }}
       <span class="lang-pill" lang="bn">বাংলা</span>
-      {{- else if .Params.bilingual }}
+      {{- else if $page.Params.bilingual }}
       <span class="lang-pill">English + বাংলা</span>
       {{- end }}
     </div>
 
-    {{- with .Params.tags }}
+    {{- with $page.Params.tags }}
     <ul class="tag-list" aria-label="Tags">
       {{- range . }}
       <li>

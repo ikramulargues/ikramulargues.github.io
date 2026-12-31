@@ -29,35 +29,34 @@
   </section>
 
   {{- $posts := where site.RegularPages "Section" "posts" -}}
-  {{- $paginator := .Paginate $posts -}}
+  {{- $latest := first 5 $posts -}}
+  {{- $older := after 5 $posts -}}
+  {{- $olderCount := len $older -}}
+  {{- $olderPages := 0 -}}
+  {{- if gt $olderCount 0 -}}
+    {{- $olderPages = int (math.Ceil (div (float $olderCount) 10.0)) -}}
+  {{- end -}}
+  {{- $totalPages := add 1 $olderPages -}}
   <section aria-labelledby="latest-posts-heading">
     <div class="section-header">
       <h2 id="latest-posts-heading" class="section-heading">Latest posts</h2>
     </div>
 
-    {{- if $paginator.Pages }}
+    {{- if $latest }}
     <div class="post-list">
-      {{- range $paginator.Pages }}
-        {{ partial "post-card.html" . }}
+      {{- range $i, $p := $latest }}
+        {{ partial "post-card.html" (dict "page" $p "lcp" (eq $i 0)) }}
       {{- end }}
     </div>
     {{- else }}
     <p class="empty-state">No posts published yet.</p>
     {{- end }}
 
-    {{- if gt $paginator.TotalPages 1 }}
+    {{- if gt $olderCount 0 }}
     <nav class="pagination" aria-label="Pagination">
-      {{- if $paginator.HasPrev }}
-      <a class="pager-link" href="{{ $paginator.Prev.URL }}">Previous page</a>
-      {{- else }}
       <span></span>
-      {{- end }}
-      <span class="pager-status">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
-      {{- if $paginator.HasNext }}
-      <a class="pager-link" href="{{ $paginator.Next.URL }}">Next page</a>
-      {{- else }}
-      <span></span>
-      {{- end }}
+      <span class="pager-status">Page 1 of {{ $totalPages }}</span>
+      <a class="pager-link" href="{{ "older/" | relURL }}" rel="next">Next page</a>
     </nav>
     {{- end }}
   </section>

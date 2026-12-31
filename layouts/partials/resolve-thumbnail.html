@@ -1,0 +1,37 @@
+{{- $raw := .Params.thumbnail | default .Params.cover.image -}}
+{{- if not $raw -}}
+  {{- return (dict) -}}
+{{- end -}}
+
+{{- $alt := .Params.thumbnailAlt | default .Params.cover.alt | default .Title -}}
+{{- $src := "" -}}
+{{- $absSrc := "" -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+
+{{- if or (strings.HasPrefix $raw "https://") (strings.HasPrefix $raw "http://") -}}
+  {{- $src = $raw -}}
+  {{- $absSrc = $raw -}}
+{{- else -}}
+  {{- $res := .Resources.GetMatch $raw -}}
+  {{- if $res -}}
+    {{- $src = $res.RelPermalink -}}
+    {{- $absSrc = $res.Permalink -}}
+    {{- $width = $res.Width -}}
+    {{- $height = $res.Height -}}
+  {{- else -}}
+    {{- $clean := strings.TrimPrefix "/" $raw -}}
+    {{- $src = $clean | relURL -}}
+    {{- $absSrc = $clean | absURL -}}
+    {{- $staticPath := printf "static/%s" $clean -}}
+    {{- $ext := lower (path.Ext $clean) -}}
+    {{- if and (fileExists $staticPath) (in (slice ".png" ".jpg" ".jpeg" ".gif" ".webp") $ext) -}}
+      {{- with imageConfig $staticPath -}}
+        {{- $width = .Width -}}
+        {{- $height = .Height -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict "src" $src "absSrc" $absSrc "alt" $alt "width" $width "height" $height) -}}

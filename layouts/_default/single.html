@@ -12,6 +12,21 @@
       </nav>
       {{- end }}
 
+      {{- if $isPost }}
+        {{- $thumb := partial "resolve-thumbnail.html" . -}}
+        {{- if $thumb.src }}
+        <figure class="post-thumb post-thumb--single">
+          <img
+            src="{{ $thumb.src }}"
+            alt="{{ $thumb.alt }}"
+            {{- with $thumb.width }} width="{{ . }}"{{ end }}
+            {{- with $thumb.height }} height="{{ . }}"{{ end }}
+            fetchpriority="high"
+          >
+        </figure>
+        {{- end }}
+      {{- end }}
+
       <h1 class="page-title">{{ .Title }}</h1>
 
       {{- if $isPost }}

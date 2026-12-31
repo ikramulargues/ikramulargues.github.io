@@ -4,6 +4,8 @@ date: 2026-12-31T10:00:00+06:00
 summary: "Why plain static sites, self-hosted fonts, and slow, deliberate writing still beat noisy publishing platforms."
 lang: "en"
 tags: ["essays", "web", "meta"]
+thumbnail: "/images/welcome-thumbnail.webp"
+thumbnailAlt: "Minimalist dark editorial illustration of a fountain pen nib casting cyan and purple light across dark layered paper planes"
 draft: false
 ---
 

@@ -31,7 +31,7 @@ Create a new post:
 hugo new content/posts/my-post.md
 ```
 
-Use frontmatter to set language metadata:
+Use frontmatter to set language metadata and an optional 3:2 thumbnail:
 
 ```yaml
 ---
@@ -40,9 +40,13 @@ date: 2026-12-31
 summary: "One-line summary shown in post lists and meta tags."
 lang: "en" # use "bn" for Bangla posts
 tags: ["essays"]
+thumbnail: "/images/my-cover.webp" # optional; displayed above title inside a 3:2 frame (shrunk with blank borders if non-3:2)
+thumbnailAlt: "Descriptive alt text for the thumbnail image."
 draft: false
 ---
 ```
+
+The home page displays up to **5 latest posts**; once more than 5 posts exist, older posts shift to `/older/` (page 2, page 3, etc.) with up to **10 posts per page**. Posts without `thumbnail` omit the image container entirely.
 
 Mixed English and Bangla prose works automatically inside plain Markdown — no raw HTML spans needed.
 

@@ -1,0 +1,52 @@
+{{ define "main" }}
+  {{- $posts := where site.RegularPages "Section" "posts" -}}
+  {{- $older := after 5 $posts -}}
+
+  {{- if gt (len $older) 0 -}}
+    {{- $paginator := .Paginate $older 10 -}}
+    {{- $displayPage := add $paginator.PageNumber 1 -}}
+    {{- $displayTotal := add $paginator.TotalPages 1 -}}
+
+  <header class="page-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
+        <li aria-current="page">{{ .Title }}</li>
+      </ol>
+    </nav>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="section-description">Page {{ $displayPage }} of {{ $displayTotal }}</p>
+  </header>
+
+  <div class="post-list">
+    {{- range $i, $p := $paginator.Pages }}
+      {{ partial "post-card.html" (dict "page" $p "lcp" (eq $i 0)) }}
+    {{- end }}
+  </div>
+
+  <nav class="pagination" aria-label="Pagination">
+    {{- if $paginator.HasPrev }}
+    <a class="pager-link" href="{{ $paginator.Prev.URL }}" rel="prev">Previous page</a>
+    {{- else }}
+    <a class="pager-link" href="{{ site.Home.RelPermalink }}" rel="prev">Previous page</a>
+    {{- end }}
+    <span class="pager-status">Page {{ $displayPage }} of {{ $displayTotal }}</span>
+    {{- if $paginator.HasNext }}
+    <a class="pager-link" href="{{ $paginator.Next.URL }}" rel="next">Next page</a>
+    {{- else }}
+    <span></span>
+    {{- end }}
+  </nav>
+  {{- else -}}
+  <header class="page-header">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
+        <li aria-current="page">{{ .Title }}</li>
+      </ol>
+    </nav>
+    <h1 class="page-title">{{ .Title }}</h1>
+  </header>
+  <p class="empty-state">All published posts currently fit on the home page. Check back once more than 5 posts are published, or browse <a href="{{ "posts/" | relURL }}">all posts</a>.</p>
+  {{- end -}}
+{{ end }}

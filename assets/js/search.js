@@ -125,6 +125,18 @@ if (form && input && statusEl && resultsEl) {
       card.className = "post-card";
       if (item.lang) card.setAttribute("lang", item.lang);
 
+      if (item.thumbnail) {
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "post-thumb";
+        const img = document.createElement("img");
+        img.src = item.thumbnail;
+        img.alt = item.thumbnailAlt || item.title || "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        thumbWrap.appendChild(img);
+        card.appendChild(thumbWrap);
+      }
+
       const title = document.createElement("h2");
       title.className = "post-card-title";
       const link = document.createElement("a");

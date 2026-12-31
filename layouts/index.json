@@ -2,6 +2,7 @@
 {{- range where site.RegularPages "Section" "posts" -}}
   {{- $summary := .RawSummary | default .Description | default (.Summary | plainify) -}}
   {{- $body := .Plain | strings.TrimSpace | truncate 4000 -}}
+  {{- $thumb := partial "resolve-thumbnail.html" . -}}
   {{- $items = $items | append (dict
     "title" .Title
     "permalink" .RelPermalink
@@ -10,6 +11,8 @@
     "tags" (.Params.tags | default (slice))
     "lang" (.Params.lang | default "en")
     "readingTime" .ReadingTime
+    "thumbnail" ($thumb.src | default "")
+    "thumbnailAlt" ($thumb.alt | default "")
     "content" $body
   ) -}}
 {{- end -}}
