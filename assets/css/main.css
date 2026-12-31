@@ -1138,6 +1138,24 @@
     border-color: var(--accent-purple);
     color: var(--accent-purple-bright);
   }
+
+  /* About profile page */
+  .about-header .page-title {
+    margin-bottom: 0.85rem;
+  }
+
+  .about-role {
+    color: var(--accent-cyan);
+    font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+    margin-bottom: 1.1rem;
+  }
+
+  .about-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+  }
 }
 
 @layer prose {
@@ -1262,6 +1280,22 @@
   .prose img {
     border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);
+  }
+
+  .about-prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .about-prose h3 {
+    margin-top: 1.55em;
+    color: var(--ink-pure);
+  }
+
+  .about-prose h3 + p {
+    margin-top: 0.35em;
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
   }
 }
 
