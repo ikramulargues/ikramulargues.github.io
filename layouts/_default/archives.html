@@ -27,6 +27,10 @@
           <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
           <span class="archive-link-wrap">
             <a class="archive-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{- with .Params.originalDate }}
+              {{- $orig := time.AsTime . -}}
+              <span class="archive-original-date">(Originally {{ $orig.Format "Jan 2, 2006" }})</span>
+            {{- end }}
             {{- if eq .Params.lang "bn" }}
             <span class="lang-pill" lang="bn">বাংলা</span>
             {{- else if .Params.bilingual }}

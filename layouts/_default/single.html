@@ -31,7 +31,7 @@
 
       {{- if $isPost }}
       <div class="meta-row">
-        <time class="meta-item" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        {{ partial "post-date.html" (dict "page" . "format" "January 2, 2006") }}
         {{- if site.Params.showReadingTime }}
         <span class="meta-item">{{ .ReadingTime }} min read</span>
         {{- end }}

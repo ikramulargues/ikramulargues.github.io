@@ -3,10 +3,15 @@
   {{- $summary := .RawSummary | default .Description | default (.Summary | plainify) -}}
   {{- $body := .Plain | strings.TrimSpace | truncate 4000 -}}
   {{- $thumb := partial "resolve-thumbnail.html" . -}}
+  {{- $dateDisplay := .Date.Format "Jan 2, 2006" -}}
+  {{- with .Params.originalDate -}}
+    {{- $orig := time.AsTime . -}}
+    {{- $dateDisplay = printf "%s (Originally %s)" $dateDisplay ($orig.Format "Jan 2, 2006") -}}
+  {{- end -}}
   {{- $items = $items | append (dict
     "title" .Title
     "permalink" .RelPermalink
-    "date" (.Date.Format "Jan 2, 2006")
+    "date" $dateDisplay
     "summary" ($summary | plainify | strings.TrimSpace)
     "tags" (.Params.tags | default (slice))
     "lang" (.Params.lang | default "en")

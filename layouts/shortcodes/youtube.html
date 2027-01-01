@@ -1,0 +1,21 @@
+{{- $id := "" -}}
+{{- $title := "YouTube video player" -}}
+{{- if .IsNamedParams -}}
+  {{- $id = .Get "id" -}}
+  {{- with .Get "title" -}}{{- $title = . -}}{{- end -}}
+{{- else -}}
+  {{- $id = .Get 0 -}}
+  {{- with .Get 1 -}}{{- $title = . -}}{{- end -}}
+{{- end -}}
+{{- if $id -}}
+<div class="video-embed">
+  <iframe
+    src="https://www.youtube.com/embed/{{ $id }}"
+    title="{{ $title }}"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+  ></iframe>
+</div>
+{{- end -}}

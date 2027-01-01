@@ -29,7 +29,7 @@
 
   <div class="post-card-footer">
     <div class="meta-row">
-      <time class="meta-item" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "Jan 2, 2006" }}</time>
+      {{ partial "post-date.html" (dict "page" $page "format" "Jan 2, 2006") }}
       {{- if site.Params.showReadingTime }}
       <span class="meta-item">{{ $page.ReadingTime }} min read</span>
       {{- end }}
