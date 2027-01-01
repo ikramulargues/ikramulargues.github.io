@@ -4,8 +4,10 @@
   {{- $body := .Plain | strings.TrimSpace | truncate 4000 -}}
   {{- $thumb := partial "resolve-thumbnail.html" . -}}
   {{- $dateDisplay := .Date.Format "Jan 2, 2006" -}}
-  {{- with .Params.originalDate -}}
-    {{- $orig := time.AsTime . -}}
+  {{- if .Params.originallyPublished -}}
+    {{- $dateDisplay = printf "%s (Originally published %s)" $dateDisplay .Params.originallyPublished -}}
+  {{- else if .Params.originalDate -}}
+    {{- $orig := time.AsTime .Params.originalDate -}}
     {{- $dateDisplay = printf "%s (Originally %s)" $dateDisplay ($orig.Format "Jan 2, 2006") -}}
   {{- end -}}
   {{- $items = $items | append (dict

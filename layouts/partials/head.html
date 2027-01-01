@@ -14,7 +14,7 @@
 {{- end -}}
 <title>{{ $pageTitle }}</title>
 
-{{- $description := .Description | default .Summary | default site.Params.description | plainify | strings.TrimSpace -}}
+{{- $description := .Description | default .Summary | default site.Params.description | plainify | strings.TrimSpace | truncate 160 -}}
 <meta name="description" content="{{ $description }}">
 <meta name="author" content="{{ .Params.author | default site.Params.author }}">
 {{- $robots := "index, follow" -}}

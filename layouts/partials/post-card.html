@@ -22,9 +22,13 @@
     <a class="post-card-link" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
   </h2>
 
-  {{- $summary := $page.RawSummary | default $page.Description | default ($page.Summary | plainify) -}}
-  {{- with $summary }}
-  <p class="post-card-summary">{{ . | plainify | truncate 180 }}</p>
+  {{- $explicitSummary := $page.RawSummary | default $page.Description -}}
+  {{- if $explicitSummary }}
+  <p class="post-card-summary">{{ $explicitSummary | plainify }}</p>
+  {{- else }}
+    {{- with ($page.Summary | plainify) }}
+    <p class="post-card-summary">{{ . | truncate 180 }}</p>
+    {{- end }}
   {{- end }}
 
   <div class="post-card-footer">

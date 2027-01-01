@@ -1,6 +1,11 @@
 {{- $page := .page -}}
 {{- $format := .format | default "Jan 2, 2006" -}}
-{{- if $page.Params.originalDate -}}
+{{- if $page.Params.originallyPublished -}}
+  <span class="meta-item meta-dates">
+    <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format $format }}</time>
+    <span class="meta-original-date">(Originally published {{ $page.Params.originallyPublished }})</span>
+  </span>
+{{- else if $page.Params.originalDate -}}
   {{- $orig := time.AsTime $page.Params.originalDate -}}
   <span class="meta-item meta-dates">
     <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format $format }}</time>
