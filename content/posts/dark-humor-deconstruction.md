@@ -1,7 +1,7 @@
 ---
-title: "ডার্ক হিউমরের ব্যবচ্ছেদ: উপহাস নয়, টিকে থাকার মনস্তত্ত্ব"
+title: "ডার্ক হিউমরের ব্যবচ্ছেদ"
 date: 2022-02-25T12:00:00+06:00
-summary: "ভুক্তভোগীকে উপহাস নয়—কোপিং মেকানিজম, সহানুভূতি, মনস্তাত্ত্বিক গবেষণা ও সামাজিক সচেতনতার আলোকে ডার্ক হিউমরের বিশ্লেষণ।"
+summary: "MY Two cents on Dark Humor"
 lang: "bn"
 tags: ["dark-humor", "psychology", "free-speech", "essays", "বাংলা"]
 thumbnail: "/images/dark-humor-deconstruction.jpg"
