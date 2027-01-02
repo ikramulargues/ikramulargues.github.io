@@ -55,7 +55,7 @@
           <p class="pub-meta">{{ . }}</p>
           {{- end }}
           {{- with .doi }}
-          <p class="pub-doi"><span class="pub-doi-label">DOI:</span> <a href="{{ . }}" rel="noopener">{{ . }}</a></p>
+          <p class="pub-doi"><span class="pub-doi-label">DOI:</span> <a href="{{ . }}" rel="noopener">{{ strings.TrimPrefix "https://doi.org/" . }} — Read paper</a></p>
           {{- end }}
         </div>
         {{- end }}

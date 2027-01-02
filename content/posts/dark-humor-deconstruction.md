@@ -2,6 +2,7 @@
 title: "ডার্ক হিউমরের ব্যবচ্ছেদ"
 date: 2022-02-25T12:00:00+06:00
 summary: "MY Two cents on Dark Humor"
+description: "ডার্ক হিউমর (Dark Humor / Gallows Humor) কীভাবে কোপিং মেকানিজম, সহানুভূতি, মনস্তাত্ত্বিক গবেষণা ও সামাজিক সচেতনতার মাধ্যম হিসেবে কাজ করে—বাংলা প্রবন্ধ।"
 lang: "bn"
 tags: ["dark-humor", "psychology", "free-speech", "essays", "বাংলা"]
 thumbnail: "/images/dark-humor-deconstruction.jpg"

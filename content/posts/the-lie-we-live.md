@@ -3,6 +3,7 @@ title: "The Lie We Live: মিথ্যে ভুবন"
 date: 2027-01-01T12:00:00+06:00
 originalDate: 2016-12-25T12:00:00+06:00
 summary: "Spencer Cathcart এর The Lie We Live ভিডিওর বঙ্গানুবাদ"
+description: "Spencer Cathcart-এর 'The Lie We Live' ভিডিওর সম্পূর্ণ বঙ্গানুবাদ (মিথ্যে ভুবন)—আধুনিক জীবন, স্বাধীনতা, ভোগবাদ ও মানবজাতির ভবিষ্যৎ নিয়ে বাংলা অনুবাদ।"
 lang: "bn"
 align: "justify"
 tags: ["translation", "society", "reflections", "essays", "বাংলা"]

@@ -1,8 +1,10 @@
 {{- $page := . -}}
 {{- $isLcp := false -}}
+{{- $headingLevel := 2 -}}
 {{- if reflect.IsMap . -}}
   {{- $page = .page -}}
   {{- $isLcp = .lcp | default false -}}
+  {{- $headingLevel = .headingLevel | default 2 -}}
 {{- end -}}
 {{- $thumb := partial "resolve-thumbnail.html" $page -}}
 <article class="post-card"{{ with $page.Params.lang }} lang="{{ . }}"{{ end }}>
@@ -10,6 +12,7 @@
   <div class="post-thumb">
     <img
       src="{{ $thumb.src }}"
+      {{- with $thumb.srcset }} srcset="{{ . }}" sizes="{{ $thumb.sizes }}"{{ end }}
       alt="{{ $thumb.alt }}"
       {{- with $thumb.width }} width="{{ . }}"{{ end }}
       {{- with $thumb.height }} height="{{ . }}"{{ end }}
@@ -18,15 +21,21 @@
   </div>
   {{- end }}
 
+  {{- if eq $headingLevel 3 }}
+  <h3 class="post-card-title">
+    <a class="post-card-link" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+  </h3>
+  {{- else }}
   <h2 class="post-card-title">
     <a class="post-card-link" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
   </h2>
+  {{- end }}
 
   {{- $explicitSummary := $page.RawSummary | default $page.Description -}}
   {{- if $explicitSummary }}
-  <p class="post-card-summary">{{ $explicitSummary | plainify }}</p>
+  <p class="post-card-summary">{{ $explicitSummary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}</p>
   {{- else }}
-    {{- with ($page.Summary | plainify) }}
+    {{- with ($page.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace) }}
     <p class="post-card-summary">{{ . | truncate 180 }}</p>
     {{- end }}
   {{- end }}

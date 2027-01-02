@@ -6,6 +6,8 @@
 {{- $alt := .Params.thumbnailAlt | default .Params.cover.alt | default .Title -}}
 {{- $src := "" -}}
 {{- $absSrc := "" -}}
+{{- $srcset := "" -}}
+{{- $sizes := "" -}}
 {{- $width := 0 -}}
 {{- $height := 0 -}}
 
@@ -14,24 +16,77 @@
   {{- $absSrc = $raw -}}
 {{- else -}}
   {{- $res := .Resources.GetMatch $raw -}}
+  {{- $clean := strings.TrimPrefix "/" $raw -}}
+  {{- $ext := lower (path.Ext $clean) -}}
+  {{- $isRaster := in (slice ".png" ".jpg" ".jpeg" ".webp") $ext -}}
   {{- if $res -}}
     {{- $src = $res.RelPermalink -}}
     {{- $absSrc = $res.Permalink -}}
     {{- $width = $res.Width -}}
     {{- $height = $res.Height -}}
+    {{- if and $isRaster (gt $width 0) -}}
+      {{- $maxW := 1200 -}}
+      {{- if lt $width $maxW -}}{{- $maxW = $width -}}{{- end -}}
+      {{- $widths := slice -}}
+      {{- range (slice 480 640 800 1200) -}}
+        {{- if lt . $maxW -}}{{- $widths = $widths | append . -}}{{- end -}}
+      {{- end -}}
+      {{- $widths = $widths | append $maxW -}}
+      {{- $parts := slice -}}
+      {{- $defaultSrc := "" -}}
+      {{- range $widths -}}
+        {{- $resized := $res.Resize (printf "%dx webp q76" .) -}}
+        {{- $parts = $parts | append (printf "%s %dw" $resized.RelPermalink $resized.Width) -}}
+        {{- if or (eq . 800) (eq $defaultSrc "") (lt $maxW 800) -}}
+          {{- $defaultSrc = $resized.RelPermalink -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if gt (len $parts) 0 -}}
+        {{- $src = $defaultSrc -}}
+        {{- $srcset = delimit $parts ", " -}}
+        {{- $sizes = "(max-width: 760px) calc(100vw - 2.2rem), 710px" -}}
+      {{- end -}}
+    {{- end -}}
   {{- else -}}
-    {{- $clean := strings.TrimPrefix "/" $raw -}}
     {{- $src = $clean | relURL -}}
     {{- $absSrc = $clean | absURL -}}
-    {{- $staticPath := printf "static/%s" $clean -}}
-    {{- $ext := lower (path.Ext $clean) -}}
-    {{- if and (fileExists $staticPath) (in (slice ".png" ".jpg" ".jpeg" ".gif" ".webp") $ext) -}}
-      {{- with imageConfig $staticPath -}}
-        {{- $width = .Width -}}
-        {{- $height = .Height -}}
+    {{- $asset := resources.Get $clean -}}
+    {{- if and $asset $isRaster -}}
+      {{- $width = $asset.Width -}}
+      {{- $height = $asset.Height -}}
+      {{- if gt $width 0 -}}
+        {{- $maxW := 1200 -}}
+        {{- if lt $width $maxW -}}{{- $maxW = $width -}}{{- end -}}
+        {{- $widths := slice -}}
+        {{- range (slice 480 640 800 1200) -}}
+          {{- if lt . $maxW -}}{{- $widths = $widths | append . -}}{{- end -}}
+        {{- end -}}
+        {{- $widths = $widths | append $maxW -}}
+        {{- $parts := slice -}}
+        {{- $defaultSrc := "" -}}
+        {{- range $widths -}}
+          {{- $resized := $asset.Resize (printf "%dx webp q76" .) -}}
+          {{- $parts = $parts | append (printf "%s %dw" $resized.RelPermalink $resized.Width) -}}
+          {{- if or (eq . 800) (eq $defaultSrc "") (lt $maxW 800) -}}
+            {{- $defaultSrc = $resized.RelPermalink -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if gt (len $parts) 0 -}}
+          {{- $src = $defaultSrc -}}
+          {{- $srcset = delimit $parts ", " -}}
+          {{- $sizes = "(max-width: 760px) calc(100vw - 2.2rem), 710px" -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $staticPath := printf "static/%s" $clean -}}
+      {{- if and (fileExists $staticPath) (in (slice ".png" ".jpg" ".jpeg" ".gif" ".webp") $ext) -}}
+        {{- with imageConfig $staticPath -}}
+          {{- $width = .Width -}}
+          {{- $height = .Height -}}
+        {{- end -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 
-{{- return (dict "src" $src "absSrc" $absSrc "alt" $alt "width" $width "height" $height) -}}
+{{- return (dict "src" $src "absSrc" $absSrc "srcset" $srcset "sizes" $sizes "alt" $alt "width" $width "height" $height) -}}

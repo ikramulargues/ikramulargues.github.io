@@ -6,7 +6,11 @@
 
 {{- $pageTitle := .Title -}}
 {{- if .IsHome -}}
-  {{- $pageTitle = site.Title -}}
+  {{- $pageTitle = site.Params.homeSeoTitle | default site.Title -}}
+{{- else if .Params.seoTitle -}}
+  {{- $pageTitle = printf "%s | %s" .Params.seoTitle site.Title -}}
+{{- else if eq .Kind "term" -}}
+  {{- $pageTitle = printf "#%s — Posts | %s" .Title site.Title -}}
 {{- else if $pageTitle -}}
   {{- $pageTitle = printf "%s | %s" $pageTitle site.Title -}}
 {{- else -}}
@@ -14,23 +18,50 @@
 {{- end -}}
 <title>{{ $pageTitle }}</title>
 
-{{- $description := .Description | default .Summary | default site.Params.description | plainify | strings.TrimSpace | truncate 160 -}}
-<meta name="description" content="{{ $description }}">
-<meta name="author" content="{{ .Params.author | default site.Params.author }}">
-{{- $robots := "index, follow" -}}
-{{- if eq .Section "older" -}}
-  {{- $allPosts := where site.RegularPages "Section" "posts" -}}
-  {{- if le (len $allPosts) 5 -}}
-    {{- $robots = "noindex, follow" -}}
-  {{- end -}}
+{{- $rawDesc := "" -}}
+{{- if .Description -}}
+  {{- $rawDesc = .Description -}}
+{{- else if eq .Kind "term" -}}
+  {{- $rawDesc = printf "Essays and notes tagged #%s on %s by %s." .Title site.Title (site.Params.authorFullName | default site.Params.author) -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $rawDesc = printf "Browse all topics and tags across English and Bangla essays on %s." site.Title -}}
+{{- else if eq .Kind "404" -}}
+  {{- $rawDesc = printf "Page not found on %s." site.Title -}}
+{{- else -}}
+  {{- $rawDesc = .Summary | default site.Params.description -}}
 {{- end -}}
-<meta name="robots" content="{{ $robots }}">
-<link rel="canonical" href="{{ .Permalink }}">
+{{- $description := $rawDesc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ .Params.author | default site.Params.authorFullName | default site.Params.author }}">
 
+{{- $noindex := partial "is-noindex.html" . -}}
+{{- if $noindex -}}
+<meta name="robots" content="noindex, follow">
+{{- else -}}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+{{- end -}}
+{{- if ne .Kind "404" -}}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end -}}
+
+{{- with site.Params.googleSiteVerification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end -}}
+{{- with site.Params.bingSiteVerification }}
+<meta name="msvalidate.01" content="{{ . }}">
+{{- end }}
+
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon-96x96.png" | relURL }}" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" sizes="180x180">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 
 <link rel="preload" href="{{ "fonts/merriweather-bold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $preloadBangla := or .IsHome (eq .Params.lang "bn") .Params.bilingual (eq .Layout "about") (eq .Layout "archives") (eq .Layout "search") (eq .Kind "taxonomy") (eq .Kind "section") (eq .Kind "term") -}}
+{{- if $preloadBangla -}}
 <link rel="preload" href="{{ "fonts/shorif-sandwip.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
 
 {{- $styles := resources.Get "css/main.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
@@ -39,34 +70,75 @@
 {{- if .IsPage -}}
   {{- $thumb = partial "resolve-thumbnail.html" . -}}
 {{- end -}}
+{{- $ogImage := site.Params.defaultOgImage | absURL -}}
+{{- $ogWidth := 1200 -}}
+{{- $ogHeight := 630 -}}
+{{- $ogAlt := site.Params.defaultOgImageAlt | default site.Title -}}
+{{- if $thumb.absSrc -}}
+  {{- $ogImage = $thumb.absSrc -}}
+  {{- $ogWidth = $thumb.width | default 0 -}}
+  {{- $ogHeight = $thumb.height | default 0 -}}
+  {{- $ogAlt = $thumb.alt | default .Title -}}
+{{- end -}}
+{{- $isPost := and .IsPage (eq .Section "posts") -}}
+{{- $isAbout := eq .Layout "about" -}}
+{{- $ogType := "website" -}}
+{{- if $isPost -}}
+  {{- $ogType = "article" -}}
+{{- else if $isAbout -}}
+  {{- $ogType = "profile" -}}
+{{- end -}}
+{{- $ogLocale := "en_US" -}}
+{{- $ogLocaleAlt := "bn_BD" -}}
+{{- if eq .Params.lang "bn" -}}
+  {{- $ogLocale = "bn_BD" -}}
+  {{- $ogLocaleAlt = "en_US" -}}
+{{- end -}}
+{{- $ogTitle := .Params.seoTitle | default .Title | default site.Title -}}
+{{- if .IsHome -}}
+  {{- $ogTitle = site.Title -}}
+{{- end }}
 
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ .Title | default site.Title }}">
+<meta property="og:title" content="{{ $ogTitle }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
-{{- with $thumb.absSrc }}
-<meta property="og:image" content="{{ . }}">
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:locale" content="{{ $ogLocale }}">
+<meta property="og:locale:alternate" content="{{ $ogLocaleAlt }}">
+<meta property="og:image" content="{{ $ogImage }}">
+{{- if gt $ogWidth 0 }}
+<meta property="og:image:width" content="{{ $ogWidth }}">
 {{- end }}
-{{- if and .IsPage (eq .Section "posts") -}}
+{{- if gt $ogHeight 0 }}
+<meta property="og:image:height" content="{{ $ogHeight }}">
+{{- end }}
+<meta property="og:image:alt" content="{{ $ogAlt }}">
+{{- if $isPost -}}
+<meta property="article:author" content="{{ "about/" | absURL }}">
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
-{{- range .Params.tags }}
+  {{- range .Params.tags }}
 <meta property="article:tag" content="{{ . }}">
-{{- end }}
+  {{- end }}
+{{- else if $isAbout -}}
+<meta property="profile:first_name" content="Md. Ikramul">
+<meta property="profile:last_name" content="Hasan">
+<meta property="profile:username" content="ikramulargues">
 {{- end }}
 
-{{- if $thumb.absSrc }}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{{ $thumb.absSrc }}">
-{{- else }}
-<meta name="twitter:card" content="summary">
-{{- end }}
-<meta name="twitter:title" content="{{ .Title | default site.Title }}">
+<meta name="twitter:title" content="{{ $ogTitle }}">
 <meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+<meta name="twitter:image:alt" content="{{ $ogAlt }}">
 
-{{ with .OutputFormats.Get "rss" -}}
+{{- $rss := .OutputFormats.Get "rss" -}}
+{{- if not $rss -}}
+  {{- $rss = site.Home.OutputFormats.Get "rss" -}}
+{{- end -}}
+{{- with $rss }}
 <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
-{{ end -}}
+{{- end }}
 
 {{ partial "schema.html" . }}

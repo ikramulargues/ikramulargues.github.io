@@ -2,6 +2,7 @@
 title: "Welcome to Ikramul's two cents"
 date: 2026-12-31T10:00:00+06:00
 summary: "Why plain static sites, self-hosted fonts, and slow, deliberate writing still beat noisy publishing platforms."
+description: "Why Ikramul's two cents runs on Hugo, self-hosted English and Bangla fonts, and plain static HTML instead of noisy publishing platforms."
 lang: "en"
 tags: ["essays", "web", "meta"]
 thumbnail: "/images/welcome-thumbnail.webp"

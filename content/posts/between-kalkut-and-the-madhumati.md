@@ -2,6 +2,7 @@
 title: "Between Kalkut and the Madhumati"
 date: 2022-10-11T12:00:00+06:00
 summary: "A poem on yearning and parting, "
+description: "Read 'Between Kalkut and the Madhumati', a poem by Md. Ikramul Hasan exploring yearning, parting, myth, and renewal in Bengal."
 lang: "en"
 align: "justify"
 tags: ["poetry", "literature", "mythology", "bengal", "reflections"]

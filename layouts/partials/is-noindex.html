@@ -1,0 +1,7 @@
+{{- $noindex := false -}}
+{{- if or (eq .Kind "404") (eq .Layout "search") (eq .Section "older") .Params.noindex -}}
+  {{- $noindex = true -}}
+{{- else if and (eq .Kind "term") (lt (len .Pages) 2) -}}
+  {{- $noindex = true -}}
+{{- end -}}
+{{- return $noindex -}}

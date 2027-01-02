@@ -1,5 +1,8 @@
 {{- $href := .Get "href" | default (.Get 0) -}}
-{{- $label := .Get "label" | default $href -}}
+{{- $label := .Get "label" | default "" -}}
+{{- if not $label -}}
+  {{- $label = printf "Visit %s" (strings.TrimPrefix "https://" (strings.TrimPrefix "http://" (strings.TrimSuffix "/" $href))) -}}
+{{- end -}}
 <div class="prose-link-highlight">
   <a class="prose-link-highlight__anchor" href="{{ $href }}" target="_blank" rel="noopener noreferrer">
     <span class="prose-link-highlight__url" dir="ltr">{{ $label }}</span>

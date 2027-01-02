@@ -15,5 +15,61 @@
     {{ $siteJS := resources.Get "js/site.js" | js.Build (dict "minify" true "target" "es2020") | fingerprint }}
     <script type="module" src="{{ $siteJS.RelPermalink }}" integrity="{{ $siteJS.Data.Integrity }}" defer></script>
     {{ block "scripts" . }}{{ end }}
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/index.xml" } },
+                { "not": { "href_matches": "/index.json" } },
+                { "not": { "href_matches": "/sitemap.xml" } },
+                { "not": { "href_matches": "/robots.txt" } },
+                { "not": { "href_matches": "/404.html" } },
+                { "not": { "href_matches": "/*.xml" } },
+                { "not": { "href_matches": "/*.json" } },
+                { "not": { "href_matches": "/*.png" } },
+                { "not": { "href_matches": "/*.jpg" } },
+                { "not": { "href_matches": "/*.jpeg" } },
+                { "not": { "href_matches": "/*.webp" } },
+                { "not": { "href_matches": "/*.svg" } },
+                { "not": { "href_matches": "/*.ico" } },
+                { "not": { "href_matches": "/*.woff2" } },
+                { "not": { "href_matches": "/*.webmanifest" } },
+                { "not": { "selector_matches": "[rel~=nofollow]" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ],
+        "prerender": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/index.xml" } },
+                { "not": { "href_matches": "/index.json" } },
+                { "not": { "href_matches": "/sitemap.xml" } },
+                { "not": { "href_matches": "/robots.txt" } },
+                { "not": { "href_matches": "/404.html" } },
+                { "not": { "href_matches": "/*.xml" } },
+                { "not": { "href_matches": "/*.json" } },
+                { "not": { "href_matches": "/*.png" } },
+                { "not": { "href_matches": "/*.jpg" } },
+                { "not": { "href_matches": "/*.jpeg" } },
+                { "not": { "href_matches": "/*.webp" } },
+                { "not": { "href_matches": "/*.svg" } },
+                { "not": { "href_matches": "/*.ico" } },
+                { "not": { "href_matches": "/*.woff2" } },
+                { "not": { "href_matches": "/*.webmanifest" } },
+                { "not": { "selector_matches": "[rel~=nofollow]" } }
+              ]
+            },
+            "eagerness": "conservative"
+          }
+        ]
+      }
+    </script>
   </body>
 </html>

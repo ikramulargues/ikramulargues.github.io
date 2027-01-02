@@ -14,7 +14,7 @@
     "title" .Title
     "permalink" .RelPermalink
     "date" $dateDisplay
-    "summary" ($summary | plainify | strings.TrimSpace)
+    "summary" ($summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace)
     "tags" (.Params.tags | default (slice))
     "lang" (.Params.lang | default "en")
     "readingTime" .ReadingTime

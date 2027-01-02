@@ -1,0 +1,21 @@
+{
+  "name": "Ikramul's two cents",
+  "short_name": "Ikramul's 2¢",
+  "description": "Bilingual essays, policy analysis, poetry, and Bangla reflections by Md. Ikramul Hasan (Ikramul Hasan Sohan).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

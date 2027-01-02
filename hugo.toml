@@ -3,7 +3,42 @@ locale = "en-us"
 title = "Ikramul's two cents"
 enableRobotsTXT = true
 enableEmoji = true
+enableGitInfo = true
 timeZone = "Asia/Dhaka"
+
+[frontmatter]
+  lastmod = ["lastmod", ":git", "date", "publishDate"]
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/images"
+    target = "assets/images"
+
+[related]
+  includeNewer = true
+  threshold = 20
+  toLower = false
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "lang"
+    weight = 30
+  [[related.indices]]
+    name = "date"
+    weight = 10
 
 [pagination]
   pagerSize = 10
@@ -19,9 +54,19 @@ timeZone = "Asia/Dhaka"
 
 [params]
   author = "Ikramul Hasan Sohan"
-  description = "Essays, technical notes, and Bangla reflections on software, ideas, and arguments worth having."
+  authorFullName = "Md. Ikramul Hasan"
+  authorBanglaName = "মোঃ ইকরামুল হাসান"
+  authorAlternateNames = ["Md. Ikramul Hasan", "Ikramul Hasan Sohan", "মোঃ ইকরামুল হাসান", "Ikramul Hasan"]
+  authorRole = "Policy Researcher, Historian and Author"
+  authorBio = "Junior Research Fellow at the Council for Policy Review (CfPR), historian, and bilingual author writing essays and policy reflections in English and Bangla."
+  description = "Bilingual essays, policy analysis, poetry, and Bangla reflections by Md. Ikramul Hasan (Ikramul Hasan Sohan) on history, free speech, culture, and ideas."
   homeHeading = "Ikramul's two cents"
+  homeSeoTitle = "Ikramul's two cents — Md. Ikramul Hasan | Essays in English & বাংলা"
   homeSubtitle = "Notes, arguments, and bilingual essays on technology, craft, and culture — written in English and বাংলা."
+  defaultOgImage = "/images/og-default.png"
+  defaultOgImageAlt = "Ikramul's two cents — Bilingual essays in English and বাংলা by Md. Ikramul Hasan"
+  googleSiteVerification = ""
+  bingSiteVerification = ""
   githubURL = "https://github.com/ikramulargues"
   facebookURL = "https://www.facebook.com/JudasIskaariot"
   linkedinURL = "https://bd.linkedin.com/in/ikramul-hasan-sohan"

@@ -56,7 +56,7 @@
     {{- if $latest }}
     <div class="post-list">
       {{- range $i, $p := $latest }}
-        {{ partial "post-card.html" (dict "page" $p "lcp" (eq $i 0)) }}
+        {{ partial "post-card.html" (dict "page" $p "lcp" (eq $i 0) "headingLevel" 3) }}
       {{- end }}
     </div>
     {{- else }}

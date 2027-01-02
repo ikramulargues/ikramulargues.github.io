@@ -1,0 +1,26 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $latestPostMod := now -}}
+{{- if gt (len $posts) 0 -}}
+  {{- $latestPost := index $posts 0 -}}
+  {{- range $posts -}}
+    {{- if .Lastmod.After $latestPost.Lastmod -}}
+      {{- $latestPost = . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $latestPostMod = $latestPost.Lastmod -}}
+{{- end -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range .Data.Pages }}
+    {{- if and .Permalink (not (partial "is-noindex.html" .)) }}
+      {{- $mod := .Lastmod -}}
+      {{- if $mod.IsZero -}}
+        {{- $mod = $latestPostMod -}}
+      {{- end }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    <lastmod>{{ $mod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+  </url>
+    {{- end }}
+  {{- end }}
+</urlset>

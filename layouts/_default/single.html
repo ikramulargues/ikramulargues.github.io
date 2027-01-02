@@ -18,6 +18,7 @@
         <figure class="post-thumb post-thumb--single">
           <img
             src="{{ $thumb.src }}"
+            {{- with $thumb.srcset }} srcset="{{ . }}" sizes="{{ $thumb.sizes }}"{{ end }}
             alt="{{ $thumb.alt }}"
             {{- with $thumb.width }} width="{{ . }}"{{ end }}
             {{- with $thumb.height }} height="{{ . }}"{{ end }}
@@ -31,6 +32,7 @@
 
       {{- if $isPost }}
       <div class="meta-row">
+        <span class="meta-item">By <a class="meta-author-link" href="{{ "about/" | relURL }}" rel="author">{{ .Params.author | default site.Params.authorFullName | default site.Params.author }}</a></span>
         {{ partial "post-date.html" (dict "page" . "format" "January 2, 2006") }}
         {{- if site.Params.showReadingTime }}
         <span class="meta-item">{{ .ReadingTime }} min read</span>
@@ -73,6 +75,49 @@
           {{- end }}
         </ul>
       </footer>
+      {{- end }}
+
+      <aside class="author-box" aria-label="About the author">
+        <div class="author-box-header">
+          <p class="author-box-name">{{ .Params.author | default site.Params.authorFullName | default site.Params.author }}</p>
+          {{- with site.Params.authorRole }}
+          <p class="author-box-role">{{ . }}</p>
+          {{- end }}
+        </div>
+        {{- with site.Params.authorBio }}
+        <p class="author-box-bio">{{ . }}</p>
+        {{- end }}
+        <div class="author-box-links">
+          <a href="{{ "about/" | relURL }}" rel="author">About &amp; publications</a>
+          <a href="{{ "posts/" | relURL }}">All posts</a>
+        </div>
+      </aside>
+
+      {{- $related := site.RegularPages.Related . | first 3 -}}
+      {{- $seen := slice .RelPermalink -}}
+      {{- range $related -}}
+        {{- $seen = $seen | append .RelPermalink -}}
+      {{- end -}}
+      {{- if lt (len $related) 3 -}}
+        {{- range (where site.RegularPages "Section" "posts") -}}
+          {{- if and (lt (len $related) 3) (not (in $seen .RelPermalink)) -}}
+            {{- $related = $related | append . -}}
+            {{- $seen = $seen | append .RelPermalink -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if $related }}
+      <section class="related-posts" aria-labelledby="related-posts-heading">
+        <h2 id="related-posts-heading" class="related-posts-heading">Related posts</h2>
+        <div class="related-posts-grid">
+          {{- range $related }}
+          <a class="related-post-card" href="{{ .RelPermalink }}">
+            <span class="related-post-title"{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</span>
+            <time class="related-post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          </a>
+          {{- end }}
+        </div>
+      </section>
       {{- end }}
 
       {{- if site.Params.showPostNavLinks }}

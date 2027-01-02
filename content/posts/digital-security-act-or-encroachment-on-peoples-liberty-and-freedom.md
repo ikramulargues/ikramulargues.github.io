@@ -2,6 +2,7 @@
 title: "Digital Security Act or Encroachment on People's Liberty and Freedom?"
 date: 2023-09-19T12:00:00+06:00
 summary: "On liberty, censorship, and how trading freedom of speech for promised safety repeatedly ends in repression."
+description: "An argument against Bangladesh's Digital Security Act and censorship—examining why sacrificing freedom of speech for temporary safety erodes liberty."
 lang: "en"
 tags: ["digital-security-act", "free-speech", "censorship", "liberty", "human-rights", "bangladesh"]
 thumbnail: "/images/digital-security-act-liberty.jpg"

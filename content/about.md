@@ -1,5 +1,6 @@
 ---
 title: "About"
+seoTitle: "About Md. Ikramul Hasan (মোঃ ইকরামুল হাসান) — Policy Researcher, Historian & Author"
 layout: "about"
 url: "/about/"
 fullName: "Md. Ikramul Hasan"
@@ -8,6 +9,7 @@ role: "Policy Researcher, Historian and Author"
 email: "ikramulhasan0000@gmail.com"
 phone: "+880 1821-984281"
 summary: "Md. Ikramul Hasan (মোঃ ইকরামুল হাসান) — Policy Researcher, Historian and Author."
+description: "Md. Ikramul Hasan (Ikramul Hasan Sohan / মোঃ ইকরামুল হাসান) — Junior Research Fellow at Council for Policy Review, historian, author, and SEO writer."
 showToc: false
 publications:
   - title: "Global Population Collapse: Blessing in Disguise for Bangladesh"

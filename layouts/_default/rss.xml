@@ -1,0 +1,58 @@
+{{- $pages := slice -}}
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Section" "posts" -}}
+{{- else if eq .Kind "section" -}}
+  {{- $pages = where .RegularPages "Section" "posts" -}}
+{{- else -}}
+  {{- $pages = where .Pages "Section" "posts" -}}
+{{- end -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 -}}
+  {{- $pages = $pages | first $limit -}}
+{{- end -}}
+{{- $lastBuild := time.AsTime "1970-01-01T00:00:00Z" -}}
+{{- if gt (len $pages) 0 -}}
+  {{- $lastBuild = (index $pages 0).Lastmod -}}
+  {{- range $pages -}}
+    {{- if .Lastmod.After $lastBuild -}}
+      {{- $lastBuild = .Lastmod -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $lastBuild.IsZero -}}
+    {{- $lastBuild = (index $pages 0).Date -}}
+  {{- end -}}
+{{- end -}}
+{{- $authorName := site.Params.authorFullName | default site.Params.author -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ site.Title }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ site.Params.description }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale | default "en-us" }}</language>
+    {{- if gt (len $pages) 0 }}
+    <lastBuildDate>{{ $lastBuild.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType.Type | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+      {{- $itemDesc := .Description | default .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      {{- with $authorName }}
+      <author>{{ . }}</author>
+      {{- end }}
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      {{- range .Params.tags }}
+      <category>{{ . }}</category>
+      {{- end }}
+      <description>{{ $itemDesc }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>
