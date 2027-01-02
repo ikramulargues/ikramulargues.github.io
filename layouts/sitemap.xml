@@ -9,7 +9,7 @@
   {{- end -}}
   {{- $latestPostMod = $latestPost.Lastmod -}}
 {{- end -}}
-{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+{{- printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" | safeHTML -}}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Data.Pages }}
     {{- if and .Permalink (not (partial "is-noindex.html" .)) }}
@@ -19,7 +19,7 @@
       {{- end }}
   <url>
     <loc>{{ .Permalink }}</loc>
-    <lastmod>{{ $mod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    <lastmod>{{ $mod.UTC.Format "2006-01-02T15:04:05Z" }}</lastmod>
   </url>
     {{- end }}
   {{- end }}

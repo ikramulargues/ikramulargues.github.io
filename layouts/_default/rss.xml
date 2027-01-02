@@ -24,16 +24,21 @@
   {{- end -}}
 {{- end -}}
 {{- $authorName := site.Params.authorFullName | default site.Params.author -}}
-{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+{{- $authorEmail := site.Params.authorEmail | default "" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" | safeHTML -}}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"{{ if not $authorEmail }} xmlns:dc="http://purl.org/dc/elements/1.1/"{{ end }}>
   <channel>
     <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
     <description>{{ site.Params.description }}</description>
     <generator>Hugo</generator>
     <language>{{ site.Language.Locale | default "en-us" }}</language>
+    {{- with $authorEmail }}
+    <managingEditor>{{ . }} ({{ $authorName }})</managingEditor>
+    <webMaster>{{ . }} ({{ $authorName }})</webMaster>
+    {{- end }}
     {{- if gt (len $pages) 0 }}
-    <lastBuildDate>{{ $lastBuild.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    <lastBuildDate>{{ $lastBuild.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
     {{- end }}
     {{- with .OutputFormats.Get "RSS" }}
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType.Type | safeHTML }}
@@ -43,9 +48,11 @@
     <item>
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
-      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
-      {{- with $authorName }}
-      <author>{{ . }}</author>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      {{- if $authorEmail }}
+      <author>{{ $authorEmail }} ({{ $authorName }})</author>
+      {{- else if $authorName }}
+      <dc:creator>{{ $authorName }}</dc:creator>
       {{- end }}
       <guid isPermaLink="true">{{ .Permalink }}</guid>
       {{- range .Params.tags }}

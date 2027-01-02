@@ -55,6 +55,7 @@ timeZone = "Asia/Dhaka"
 [params]
   author = "Ikramul Hasan Sohan"
   authorFullName = "Md. Ikramul Hasan"
+  authorEmail = "ikramulhasan0000@gmail.com"
   authorBanglaName = "মোঃ ইকরামুল হাসান"
   authorAlternateNames = ["Md. Ikramul Hasan", "Ikramul Hasan Sohan", "মোঃ ইকরামুল হাসান", "Ikramul Hasan"]
   authorRole = "Policy Researcher, Historian and Author"
@@ -118,3 +119,6 @@ timeZone = "Asia/Dhaka"
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = false
+
+[minify]
+  disableXML = true
